@@ -2,43 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFF4F8" />
   <title>Baskin Robbins India</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
+    /* ─────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────── */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     :root {
-      --pink: #FF2A7A;
-      --pink-light: #FF6FAB;
-      --pink-pale: #FFD6E8;
-      --brown: #3D1C21;
-      --bg: #FFF7FA;
-      --card: #FFFFFF;
-      --text-primary: #1A1A1A;
-      --text-secondary: #7A6069;
-      --text-muted: #B8A4AC;
-      --shadow-sm: 0 2px 12px rgba(255,42,122,0.07);
-      --shadow-md: 0 8px 32px rgba(255,42,122,0.12);
-      --shadow-lg: 0 20px 60px rgba(255,42,122,0.15);
+      --pink:        #FF2A7A;
+      --pink-mid:    #FF5499;
+      --pink-soft:   #FFB3D1;
+      --cream:       #FFF4F8;
+      --brown:       #3A1C1C;
+      --text-1:      #1E0E14;
+      --text-2:      #7A5A65;
+      --text-3:      #BFA8B0;
+      --white:       #FFFFFF;
+      --card-bg:     rgba(255,255,255,0.74);
+      --card-border: rgba(255,42,122,0.10);
+      --radius-card: 20px;
+      --radius-btn:  14px;
+      --ease:        cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    html, body {
-      height: 100%;
-    }
+    html { height: 100%; }
 
     body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text-primary);
-      min-height: 100vh;
+      font-family: 'Outfit', sans-serif;
+      background: var(--cream);
+      color: var(--text-1);
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -46,56 +52,62 @@
       position: relative;
     }
 
-    /* Background texture */
-    body::before {
-      content: '';
+    /* ─────────────────────────────────────────
+       BACKGROUND
+    ───────────────────────────────────────── */
+    .bg {
       position: fixed;
       inset: 0;
+      z-index: 0;
+      pointer-events: none;
       background:
-        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255,42,122,0.08) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 40% at 90% 80%, rgba(255,42,122,0.05) 0%, transparent 50%);
-      pointer-events: none;
-      z-index: 0;
+        radial-gradient(ellipse 70% 50% at 50% -5%,  rgba(255,42,122,0.11) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 35% at 95% 95%,  rgba(255,42,122,0.06) 0%, transparent 55%),
+        linear-gradient(160deg, #FFF0F6 0%, #FFF8FC 40%, #FFF2F7 100%);
     }
 
-    /* Decorative circles */
-    body::after {
+    /* Grain */
+    .bg::after {
       content: '';
-      position: fixed;
-      top: -120px;
-      right: -80px;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,42,122,0.06) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
+      position: absolute;
+      inset: 0;
+      opacity: 0.022;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 220px;
     }
 
-    .page-wrapper {
+    /* ─────────────────────────────────────────
+       PAGE WRAPPER
+    ───────────────────────────────────────── */
+    .page {
       position: relative;
       z-index: 1;
       width: 100%;
       max-width: 420px;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      padding: 0 20px 40px;
+      padding: 0 22px max(env(safe-area-inset-bottom, 0px), 32px);
     }
 
-    /* ─── HERO ─── */
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
     .hero {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 56px 0 40px;
-      animation: fadeUp 0.8s ease both;
+      padding: 62px 0 42px;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: reveal 0.9s var(--ease) 0.06s forwards;
     }
 
     .logo-wrap {
-      margin-bottom: 24px;
-      position: relative;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 22px;
     }
 
     .logo-img {
@@ -106,264 +118,280 @@
       display: block;
     }
 
-    .brand-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--brown);
-      line-height: 1.1;
-      margin-bottom: 10px;
+    .hero-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 11px;
+      opacity: 0.82;
     }
 
-    .brand-name span {
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(27px, 7.5vw, 33px);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--brown);
+      letter-spacing: -0.015em;
+      margin-bottom: 13px;
+    }
+
+    .hero-title em {
+      font-style: italic;
       color: var(--pink);
     }
 
-    .tagline {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--text-secondary);
-      letter-spacing: 0.03em;
-      margin-bottom: 6px;
-    }
-
-    .subtext {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      letter-spacing: 0.05em;
+    .hero-sub {
+      font-size: 13.5px;
       font-weight: 300;
+      color: var(--text-2);
+      letter-spacing: 0.015em;
+      line-height: 1.6;
+      max-width: 250px;
     }
 
-    /* divider */
-    .divider {
-      width: 40px;
-      height: 2px;
-      background: linear-gradient(90deg, var(--pink), var(--pink-light));
-      border-radius: 99px;
-      margin: 20px auto 0;
-      opacity: 0.5;
+    .hero-rule {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 22px;
     }
 
-    /* ─── ACTION SECTION ─── */
-    .action-section {
+    .hero-rule-line {
+      width: 26px;
+      height: 1px;
+      background: var(--pink-soft);
+      border-radius: 2px;
+    }
+
+    .hero-rule-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--pink);
+      opacity: 0.4;
+    }
+
+    /* ─────────────────────────────────────────
+       ACTIONS
+    ───────────────────────────────────────── */
+    .actions {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      animation: fadeUp 0.7s 0.15s cubic-bezier(0.22,1,0.36,1) both;
+      gap: 14px;
+      opacity: 0;
+      transform: translateY(22px);
+      animation: reveal 0.9s var(--ease) 0.20s forwards;
     }
 
-    .action-card {
-      background: var(--card);
-      border-radius: 20px;
-      padding: 24px 24px 20px;
+    /* Glass card */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--card-border);
+      padding: 24px 22px 22px;
       box-shadow:
         0 10px 30px rgba(255,42,122,0.08),
         0 2px 10px rgba(0,0,0,0.04);
-      border: 1px solid rgba(255,42,122,0.08);
       position: relative;
       overflow: hidden;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .action-card:hover {
+    .card:hover {
       transform: translateY(-2px);
       box-shadow:
-        0 16px 40px rgba(255,42,122,0.12),
-        0 4px 16px rgba(0,0,0,0.06);
+        0 16px 42px rgba(255,42,122,0.12),
+        0 4px 16px rgba(0,0,0,0.05);
     }
 
-    .action-card::before {
+    /* Top gradient bar */
+    .card::before {
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--pink), var(--pink-light));
-      border-radius: 20px 20px 0 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--pink), var(--pink-mid), var(--pink-soft));
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
     .card-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255,42,122,0.07);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
-      font-size: 20px;
-    }
-
-    .card-icon.order {
-      background: rgba(255,42,122,0.09);
-    }
-
-    .card-icon.rewards {
-      background: rgba(255,42,122,0.06);
+      flex-shrink: 0;
+      margin-top: 1px;
     }
 
     .card-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
       font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 4px;
+      color: var(--text-1);
+      line-height: 1.2;
+      margin-bottom: 3px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      font-weight: 300;
+      color: var(--text-2);
+      line-height: 1.5;
       letter-spacing: 0.01em;
     }
 
-    .card-subtitle {
-      font-size: 13px;
-      color: var(--text-secondary);
-      font-weight: 300;
-      margin-bottom: 20px;
-      letter-spacing: 0.02em;
-      line-height: 1.5;
-    }
-
-    /* Buttons */
+    /* ─── BUTTONS ─── */
     .btn {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
-      padding: 15px 24px;
-      border-radius: 999px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 500;
+      padding: 14.5px 20px;
+      border-radius: var(--radius-btn);
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       text-decoration: none;
-      text-align: center;
       cursor: pointer;
-      transition: all 0.18s cubic-bezier(0.22,1,0.36,1);
-      -webkit-tap-highlight-color: transparent;
       user-select: none;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .btn:active {
-      transform: scale(0.96);
-    }
+    .btn:active { transform: scale(0.96); }
 
+    /* Primary */
     .btn-primary {
-      background: linear-gradient(135deg, var(--pink) 0%, #FF5BA3 100%);
-      color: #fff;
-      box-shadow: 0 6px 20px rgba(255,42,122,0.3);
+      background: linear-gradient(135deg, var(--pink) 0%, #D9005A 100%);
+      color: var(--white);
       border: none;
+      box-shadow:
+        0 6px 20px rgba(255,42,122,0.34),
+        inset 0 1px 0 rgba(255,255,255,0.14);
     }
 
     .btn-primary:hover {
-      box-shadow: 0 8px 28px rgba(255,42,122,0.42);
+      box-shadow:
+        0 10px 28px rgba(255,42,122,0.44),
+        inset 0 1px 0 rgba(255,255,255,0.14);
       transform: translateY(-1px);
     }
 
     .btn-primary:active {
-      transform: scale(0.97) translateY(0);
-      box-shadow: 0 4px 14px rgba(255,42,122,0.25);
+      transform: scale(0.96) translateY(0);
+      box-shadow: 0 4px 14px rgba(255,42,122,0.28);
     }
 
+    /* Outline */
     .btn-outline {
       background: transparent;
       color: var(--pink);
-      border: 1.5px solid var(--pink);
+      border: 1.5px solid rgba(255,42,122,0.32);
     }
 
     .btn-outline:hover {
       background: rgba(255,42,122,0.05);
+      border-color: var(--pink);
       transform: translateY(-1px);
     }
 
     .btn-outline:active {
-      transform: scale(0.97) translateY(0);
+      transform: scale(0.96) translateY(0);
     }
 
-    /* ─── TRUST BAR ─── */
-    .trust-bar {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      padding: 20px 0 4px;
-      animation: fadeUp 0.7s 0.28s cubic-bezier(0.22,1,0.36,1) both;
-    }
-
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 400;
-      letter-spacing: 0.04em;
-    }
-
-    .trust-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--pink-light);
-      opacity: 0.6;
-      flex-shrink: 0;
-    }
-
-    /* ─── FOOTER ─── */
-    .footer {
-      margin-top: auto;
-      padding-top: 36px;
+    /* ─────────────────────────────────────────
+       TRUST
+    ───────────────────────────────────────── */
+    .trust {
+      padding: 16px 0 4px;
       text-align: center;
-      animation: fadeUp 0.7s 0.35s cubic-bezier(0.22,1,0.36,1) both;
+      opacity: 0;
+      animation: reveal 0.7s var(--ease) 0.34s forwards;
+    }
+
+    .trust p {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    footer {
+      margin-top: auto;
+      padding-top: 26px;
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), 20px);
+      text-align: center;
+      opacity: 0;
+      animation: reveal 0.7s var(--ease) 0.42s forwards;
     }
 
     .footer-brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      letter-spacing: 0.12em;
+      font-family: 'Playfair Display', serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-3);
+      letter-spacing: 0.15em;
       text-transform: uppercase;
     }
 
-    .footer-note {
-      font-size: 11px;
-      color: var(--text-muted);
-      opacity: 0.6;
+    .footer-layer {
+      font-size: 10px;
+      font-weight: 300;
+      color: var(--text-3);
+      opacity: 0.5;
       margin-top: 3px;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
     }
 
-    /* ─── ANIMATIONS ─── */
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    /* ─────────────────────────────────────────
+       ANIMATION
+    ───────────────────────────────────────── */
+    @keyframes reveal {
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ─── DESKTOP ─── */
+    /* ─────────────────────────────────────────
+       DESKTOP
+    ───────────────────────────────────────── */
     @media (min-width: 600px) {
-      .page-wrapper {
-        padding: 0 28px 48px;
-        max-width: 480px;
+      .page {
+        max-width: 460px;
+        padding: 0 28px 40px;
       }
-
-      .hero {
-        padding-top: 72px;
-      }
-
-      .brand-name {
-        font-size: 32px;
-      }
-
-      .logo-img {
-        width: 110px;
-      }
+      .hero { padding-top: 80px; }
+      .hero-title { font-size: 35px; }
+      .logo-img { width: 104px; }
     }
   </style>
 </head>
 <body>
 
-  <div class="page-wrapper">
+  <div class="bg" aria-hidden="true"></div>
+
+  <div class="page">
 
     <!-- HERO -->
     <section class="hero">
@@ -374,71 +402,80 @@
           class="logo-img"
         />
       </div>
-      <h1 class="brand-name">Baskin Robbins <span>India</span></h1>
-      <p class="tagline">Happiness in every scoop</p>
-      <p class="subtext">Quick access to order &amp; rewards</p>
-      <div class="divider"></div>
+      <p class="hero-eyebrow">Baskin Robbins India</p>
+      <h1 class="hero-title">Indulgence,<br><em>delivered instantly</em></h1>
+      <p class="hero-sub">Order your favorites or explore your rewards — all in one place.</p>
+      <div class="hero-rule" aria-hidden="true">
+        <div class="hero-rule-line"></div>
+        <div class="hero-rule-dot"></div>
+        <div class="hero-rule-line"></div>
+      </div>
     </section>
 
-    <!-- ACTION CARDS -->
-    <section class="action-section">
+    <!-- ACTIONS -->
+    <section class="actions" aria-label="Main actions">
 
-      <!-- Order Card -->
-      <div class="action-card">
-        <div class="card-icon order">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M6 2h12l-1 7H7L6 2z" stroke="#FF2A7A" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M7 9l-1 11h12l-1-11" stroke="#FF2A7A" stroke-width="1.5" stroke-linejoin="round"/>
-          </svg>
+      <!-- Order -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="#FF2A7A" stroke-width="1.65"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2h12l-1.5 9H7.5L6 2z"/>
+              <path d="M7.5 11l-1 10h11l-1-10"/>
+              <circle cx="9.5" cy="19.5" r="0.8" fill="#FF2A7A" stroke="none"/>
+              <circle cx="14.5" cy="19.5" r="0.8" fill="#FF2A7A" stroke="none"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="card-title">Order Now</h2>
+            <p class="card-sub">Your favorites, delivered to you</p>
+          </div>
         </div>
-        <h2 class="card-title">Order Now</h2>
-        <p class="card-subtitle">Get your favorites delivered instantly</p>
         <a
           href="https://linktr.ee/baskinrobbinsin?utm_source=linktree_profile_share&ltsid=67b44eec-93fa-41dd-94df-8081348446fe&fbclid=PAb21jcARMO8tleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadpeFN9J8wuEKPKlNTUCjvhgm_ksp-fP9r7xaJmduWI3zYq87d_h-kbrTNkCw_aem_b9gTNyJ8pXTSprMqkVpMrw&utm_medium=social&utm_content=link_in_bio"
           class="btn btn-primary"
           target="_self"
-          rel="noopener"
-        >
-          Order Your Favorites
-        </a>
+        >Order Your Favorites</a>
       </div>
 
-      <!-- Rewards Card -->
-      <div class="action-card">
-        <div class="card-icon rewards">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2l3 6 6 .9-4.5 4.4L18 20l-6-3-6 3 1.5-6.7L3 8.9 9 8l3-6z" stroke="#FF2A7A" stroke-width="1.5" stroke-linejoin="round"/>
-          </svg>
+      <!-- Rewards -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="#FF2A7A" stroke-width="1.65"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="card-title">Rewards Program</h2>
+            <p class="card-sub">Check your points &amp; exclusive perks</p>
+          </div>
         </div>
-        <h2 class="card-title">Rewards Program</h2>
-        <p class="card-subtitle">Check your rewards &amp; exclusive benefits</p>
         <a
           href="https://baskinrobbins-cep.getxeno.com/login?utm_source=instagram&utm_medium=rohitsaraf&utm_campaign=rewardsprogram&fbclid=PAb21jcARMPCJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAaced6nnvqIO2LSsD7VxlHgvKuerjjWcxL65tVUg25fhxjhOyWWbl_PGIfp0ZA_aem_EEBNUdGtNsjMRn1-9fWBug&utm_content=link_in_bio"
           class="btn btn-outline"
           target="_self"
-          rel="noopener"
-        >
-          Explore Rewards
-        </a>
+        >Explore Rewards</a>
       </div>
 
     </section>
 
-    <!-- TRUST BAR -->
-    <div class="trust-bar">
-      <div class="trust-item"><div class="trust-dot"></div>Fast access</div>
-      <div class="trust-item"><div class="trust-dot"></div>Official links</div>
-      <div class="trust-item"><div class="trust-dot"></div>No extra steps</div>
+    <!-- TRUST -->
+    <div class="trust">
+      <p>Official Baskin Robbins Experience Layer</p>
     </div>
 
     <!-- FOOTER -->
-    <footer class="footer">
+    <footer>
       <p class="footer-brand">Baskin Robbins India</p>
-      <p class="footer-note">Conceptual experience layer</p>
+      <p class="footer-layer">Conceptual experience layer</p>
     </footer>
 
   </div>
 
 </body>
 </html>
-
